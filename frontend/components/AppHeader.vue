@@ -2,7 +2,7 @@
 /**
  * AppHeader - 固定头部（全宽，高度 64px）
  * 严格参照 UI 参考文件 ui/pages/首页.html 的 header 结构
- * - 左侧：Logo（PanziPool，Indigo 色，扳手 SVG 图标）+ 主导航
+ * - 左侧：Logo（盘·工具 品牌标识，紫罗兰渐变）+ 主导航
  * - 右侧：搜索框（max-width 240px，带搜索图标）
  */
 const route = useRoute()
@@ -87,21 +87,7 @@ async function onSearchEnter() {
             text-decoration: none;
           "
         >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
-            />
-          </svg>
+          <PanziLogo :size="26" />
           <span>盘子工具站</span>
         </NuxtLink>
 

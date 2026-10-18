@@ -1215,7 +1215,7 @@ export interface ToolListItem {
  * @param category 可选分类过滤：'developer' | 'image'，不传返回全部
  */
 export function getStaticToolList(
-  category?: 'developer' | 'image',
+  category?: ToolStaticMeta['category'],
 ): ToolListItem[] {
   const list: ToolListItem[] = Object.values(toolStaticMeta).map((meta) => ({
     slug: meta.slug,

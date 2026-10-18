@@ -92,18 +92,7 @@ const faqs = [
     <!-- 站点介绍 -->
     <section class="m-about__hero">
       <div class="m-about__logo" aria-hidden="true">
-        <svg
-          width="32"
-          height="32"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#fff"
-          stroke-width="2.5"
-        >
-          <path d="M12 2L2 7l10 5 10-5-10-5z" />
-          <path d="M2 17l10 5 10-5" />
-          <path d="M2 12l10 5 10-5" />
-        </svg>
+        <PanziLogo :size="48" />
       </div>
       <h1 class="m-about__title">关于 盘子工具站</h1>
       <p class="m-about__slogan">高效开发，随手即达</p>
@@ -218,7 +207,7 @@ const faqs = [
 
 <style scoped>
 .m-about {
-  --m-color-primary: #7c3aed;
+  --m-color-primary: #6d2fe0;
   --m-color-primary-light: #ede9fe;
   --m-color-primary-lighter: #ddd6fe;
   --m-color-surface: #ffffff;
@@ -249,7 +238,6 @@ const faqs = [
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: var(--m-color-primary);
   display: flex;
   align-items: center;
   justify-content: center;

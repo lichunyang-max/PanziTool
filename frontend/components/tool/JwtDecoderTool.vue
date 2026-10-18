@@ -477,7 +477,7 @@ onBeforeUnmount(() => {
 
 /* Payload card variant — purple/violet accent */
 .pz-jwt-part--payload {
-  border-left-color: #7c3aed;
+  border-left-color: #6d2fe0;
 }
 
 /* Signature card variant — blue accent */

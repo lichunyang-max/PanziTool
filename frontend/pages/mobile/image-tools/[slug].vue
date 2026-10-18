@@ -431,7 +431,7 @@ async function handleLike(slugParam: string) {
 
 .mobile-placeholder__back {
   font-size: 14px;
-  color: #7c3aed;
+  color: #6d2fe0;
   text-decoration: none;
   font-weight: 500;
 }

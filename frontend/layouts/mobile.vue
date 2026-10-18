@@ -9,7 +9,7 @@
  * - 底部导航栏（56px，fixed 固定）：首页、工具、关于三个入口
  *
  * 设计 Token（独立 scoped CSS，不污染 Tailwind 全局）：
- *   主色 #7c3aed，背景 #f9fafb，圆角 12px
+ *   主色 #6d2fe0，背景 #f9fafb，圆角 12px
  *
  * 技术要求：
  * - 组件最小触摸区域 44x44px
@@ -51,18 +51,7 @@ onMounted(() => {
     <header class="mobile-header" role="banner">
       <NuxtLink to="/" class="mobile-header__brand" aria-label="盘子工具站首页">
         <span class="mobile-header__logo" aria-hidden="true">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#fff"
-            stroke-width="2.5"
-          >
-            <path d="M12 2L2 7l10 5 10-5-10-5z" />
-            <path d="M2 17l10 5 10-5" />
-            <path d="M2 12l10 5 10-5" />
-          </svg>
+          <PanziLogo :size="28" />
         </span>
         <span class="mobile-header__title">盘子工具站</span>
       </NuxtLink>
@@ -94,7 +83,7 @@ onMounted(() => {
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          :stroke="activeTab === 'home' ? '#7c3aed' : '#9ca3af'"
+          :stroke="activeTab === 'home' ? '#6d2fe0' : '#9ca3af'"
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -115,7 +104,7 @@ onMounted(() => {
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          :stroke="activeTab === 'tools' ? '#7c3aed' : '#9ca3af'"
+          :stroke="activeTab === 'tools' ? '#6d2fe0' : '#9ca3af'"
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -137,7 +126,7 @@ onMounted(() => {
           height="20"
           viewBox="0 0 24 24"
           fill="none"
-          :stroke="activeTab === 'about' ? '#7c3aed' : '#9ca3af'"
+          :stroke="activeTab === 'about' ? '#6d2fe0' : '#9ca3af'"
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
@@ -155,8 +144,8 @@ onMounted(() => {
 <style scoped>
 /* --- 设计 Token（仅在 scoped 内生效，不污染全局 Tailwind） --- */
 .mobile-layout {
-  --m-color-primary: #7c3aed;
-  --m-color-primary-light: #a78bfa;
+  --m-color-primary: #6d2fe0;
+  --m-color-primary-light: #ab8aff;
   --m-color-primary-lighter: #ede9fe;
   --m-color-bg: #f9fafb;
   --m-color-surface: #ffffff;
@@ -204,8 +193,6 @@ onMounted(() => {
 .mobile-header__logo {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
-  background: var(--m-color-primary);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -248,7 +248,7 @@ const BG_DEFAULT = '#ffffff'
 const FG_PRESETS = [
   '#1e293b',
   '#000000',
-  '#4f46e5',
+  '#6d2fe0',
   '#dc2626',
   '#16a34a',
   '#d97706',

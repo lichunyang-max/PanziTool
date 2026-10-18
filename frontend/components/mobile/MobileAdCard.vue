@@ -10,7 +10,7 @@
  * - 关闭按钮使用 x 图标
  *
  * 设计 Token：
- *   主色 #7c3aed，背景渐变 #f0e6ff -> #e8dff5，边框 #ede9fe
+ *   主色 #6d2fe0，背景渐变 #f0e6ff -> #e8dff5，边框 #ede9fe
  */
 
 interface Props {
@@ -105,8 +105,8 @@ function handleClose() {
 
 <style scoped>
 .mobile-ad-card {
-  --m-color-primary: #7c3aed;
-  --m-color-primary-light: #a78bfa;
+  --m-color-primary: #6d2fe0;
+  --m-color-primary-light: #ab8aff;
   --m-color-primary-lighter: #ede9fe;
   --m-color-border: #e5e7eb;
   --m-color-text-primary: #111827;

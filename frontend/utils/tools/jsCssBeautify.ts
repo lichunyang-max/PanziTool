@@ -27,7 +27,7 @@ export interface BcResult {
 /** 示例代码（供"示例"按钮填充） */
 export const BC_EXAMPLES: Record<BcLang, string> = {
   js: 'function hello(n){console.log("Hello, "+n+"!");return n*2}var arr=[1,2,3].map(function(x){return x*2});hello("world");',
-  css: '.container{display:flex;justify-content:center;align-items:center}.btn{color:#4f46e5;border:1px solid #e2e8f0;border-radius:8px;padding:8px 16px}.btn:hover{background:#eef2ff}',
+  css: '.container{display:flex;justify-content:center;align-items:center}.btn{color:#6d2fe0;border:1px solid #e2e8f0;border-radius:8px;padding:8px 16px}.btn:hover{background:#f3eefd}',
 }
 
 /**

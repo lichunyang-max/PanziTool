@@ -75,6 +75,20 @@ export default defineNuxtConfig({
             '盘子工具站 - JSON格式化、URL编码、Base64、时间戳、正则测试、JWT解析、哈希计算及图片压缩裁剪等开发者与图片工具，无需安装，隐私优先。',
         },
         { name: 'format-detection', content: 'telephone=no' },
+        // 品牌主题色（移动端浏览器地址栏着色，与 logo 主色一致）
+        { name: 'theme-color', content: '#6D2FE0' },
+        { name: 'msapplication-TileColor', content: '#26128B' },
+        { name: 'msapplication-TileImage', content: '/android-chrome-192x192.png' },
+        // Open Graph（社交/IM 分享默认图）
+        { property: 'og:site_name', content: '盘子工具站' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'zh_CN' },
+        { property: 'og:image', content: 'https://tool.panzipool.com/og-image.png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: '盘子工具站 - 免费在线开发者工具与图片处理集合' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: 'https://tool.panzipool.com/og-image.png' },
         // 百度站长平台验证
         { name: 'baidu-site-verification', content: 'codeva-KAhMB4oexB' },
         // Google Search Console 验证（部署时通过环境变量覆盖）
@@ -98,8 +112,13 @@ export default defineNuxtConfig({
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap',
         },
-        // Favicon
+        // Favicon 全套（v4「盘·工具」紫罗兰渐变）
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
       ],
     },
   },

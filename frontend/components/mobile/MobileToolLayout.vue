@@ -13,7 +13,7 @@
  * 参考：panzi-tools-mobile/pages/json-format.html
  *
  * 设计 Token：
- *   主色 #7c3aed，背景 #ffffff，边框 #e5e7eb
+ *   主色 #6d2fe0，背景 #ffffff，边框 #e5e7eb
  */
 
 export interface MobileToolMeta {
@@ -187,7 +187,7 @@ function formatCount(count: number): string {
 
 <style scoped>
 .mobile-tool-layout {
-  --m-color-primary: #7c3aed;
+  --m-color-primary: #6d2fe0;
   --m-color-primary-light: #ede9fe;
   --m-color-primary-lighter: #ddd6fe;
   --m-color-surface: #ffffff;

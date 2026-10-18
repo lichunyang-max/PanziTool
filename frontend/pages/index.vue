@@ -33,6 +33,22 @@ useHead({
   ]
 })
 
+import { getStaticToolList } from '~/utils/toolMeta'
+
+// ============================================================================
+// 构建时兜底数据源：全部 65 个工具的名称、描述、分类（来自 utils/toolMeta.ts）
+// 背景：nitro preset 为 static，构建预渲染阶段拿不到后端 API（NUXT_API_BASE 为空），
+//      原先 catch(() => []) 会把失败吞成空数组，导致预渲染 HTML 里 0 个工具内链，
+//      百度蜘蛛打开首页一个工具页都发现不了（Google/Bing 会跑 JS 所以看不出问题）。
+// 现在：API 失败或返回空时一律回落种子数据，保证静态 HTML 里始终有全部工具卡片与内链，
+//      动态数据（使用次数/点赞）仍由 onMounted 刷新覆盖。
+// ============================================================================
+const seedTools = getStaticToolList()
+const seedToolsBySort = () => ({
+  popular: seedTools,
+  latest: [...seedTools].reverse(),
+})
+
 interface ToolItem {
   slug: string
   name: string
@@ -103,10 +119,14 @@ const { data: toolsBySort, refresh: refreshTools } = await useAsyncData<{
       fetchTools('popular'),
       fetchTools('latest'),
     ])
-    return { popular, latest }
+
+    // API 有数据则用它（含实时使用次数）；否则回落静态种子数据，
+    // 绝不返回空数组 —— 空数组会让预渲染首页丢掉全部工具内链。
+    if (popular.length || latest.length) return { popular, latest }
+    return seedToolsBySort()
   },
   {
-    default: () => ({ popular: [], latest: [] }),
+    default: () => seedToolsBySort(),
     // payload 中已有数据（SSR 传输）时直接使用，避免客户端水合阶段
     // 强制重新请求导致卡片闪空。
     // 注意：仅在初始水合（cause=initial）时使用缓存；主动 refresh 时
@@ -195,6 +215,26 @@ function formatCount(count: number): string {
   if (count >= 1000) return (count / 1000).toFixed(1) + 'k'
   return String(count)
 }
+
+// 站点地图分组：基于静态种子数据，与 API 是否可用无关，构建时必定渲染
+const CATEGORY_LABELS: Array<[string, string]> = [
+  ['developer', '开发者工具'],
+  ['image', '图片工具'],
+  ['text', '文本工具'],
+  ['finance', '财务工具'],
+  ['convert', '换算工具'],
+]
+
+const sitemapGroups = computed(() => {
+  const groups: Record<string, ToolItem[]> = {}
+  for (const t of seedTools) {
+    if (!groups[t.category]) groups[t.category] = []
+    groups[t.category].push(t)
+  }
+  return CATEGORY_LABELS.filter(([key]) => groups[key]?.length).map(
+    ([key, label]) => ({ key, label, tools: groups[key] }),
+  )
+})
 </script>
 
 <template>
@@ -335,7 +375,7 @@ function formatCount(count: number): string {
       </article>
     </NuxtLink>
 
-    <!-- 无数据提示 -->
+    <!-- 无数据提示（种子数据兜底下理论上不会出现） -->
     <div
       v-if="displayTools.length === 0"
       class="col-span-full text-center py-12"
@@ -345,4 +385,127 @@ function formatCount(count: number): string {
       </p>
     </div>
   </section>
+
+  <!-- ============ 站点地图：全部工具索引（纯静态，构建时必定输出） ============ -->
+  <nav class="pz-sitemap" aria-label="全部工具索引">
+    <div class="pz-sitemap__head">
+      <h2 class="pz-sitemap__title">全部工具</h2>
+      <span class="pz-sitemap__count">{{ seedTools.length }} 个在线工具 · 免登录即用</span>
+    </div>
+    <div class="pz-sitemap__grid">
+      <div v-for="group in sitemapGroups" :key="group.key" class="pz-sitemap__row">
+        <h3 class="pz-sitemap__grouptitle">{{ group.label }}</h3>
+        <ul class="pz-sitemap__list">
+          <li v-for="tool in group.tools" :key="tool.slug">
+            <NuxtLink :to="`/tools/${tool.slug}`" class="pz-sitemap__link">
+              {{ tool.name }}
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </template>
+
+<style scoped>
+.pz-sitemap {
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.75rem;
+  background-color: var(--pz-color-bg-secondary);
+  border: 1px solid var(--pz-color-border);
+  border-radius: var(--pz-radius-lg);
+}
+
+.pz-sitemap__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.pz-sitemap__title {
+  font-family: var(--pz-font-display);
+  font-size: var(--pz-text-base);
+  font-weight: 700;
+  color: var(--pz-color-text-primary);
+  margin: 0;
+}
+
+.pz-sitemap__count {
+  font-family: var(--pz-font-sans);
+  font-size: var(--pz-text-xs);
+  color: var(--pz-color-text-tertiary);
+}
+
+.pz-sitemap__grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.pz-sitemap__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 0.625rem 0;
+}
+
+.pz-sitemap__row + .pz-sitemap__row {
+  border-top: 1px solid var(--pz-color-border);
+}
+
+.pz-sitemap__grouptitle {
+  flex: 0 0 4.5rem;
+  font-family: var(--pz-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pz-color-text-tertiary);
+  margin: 0;
+  padding-top: 3px;
+  white-space: nowrap;
+}
+
+.pz-sitemap__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.pz-sitemap__list li {
+  display: flex;
+  align-items: center;
+}
+
+.pz-sitemap__list li + li::before {
+  content: '·';
+  color: var(--pz-color-text-tertiary);
+  margin: 0 0.5em;
+}
+
+.pz-sitemap__link {
+  font-family: var(--pz-font-sans);
+  font-size: 13px;
+  color: var(--pz-color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pz-sitemap__link:hover {
+  color: var(--pz-color-primary);
+}
+
+@media (max-width: 640px) {
+  .pz-sitemap {
+    padding: 1.25rem 1rem;
+  }
+
+  .pz-sitemap__row {
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+}
+</style>

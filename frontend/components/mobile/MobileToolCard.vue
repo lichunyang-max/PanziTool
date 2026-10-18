@@ -4,13 +4,13 @@
  *
  * 设计规范：
  * - 支持网格模式（2列，紧凑）和列表模式（竖排，详细）
- * - 显示工具图标（44px 圆形，渐变背景 #7c3aed -> #a78bfa）
+ * - 显示工具图标（44px 圆形，渐变背景 #6d2fe0 -> #ab8aff）
  * - 显示工具名称、描述
  * - 显示使用次数、点赞数（可选）
  * - 点击跳转对应工具页
  *
  * 设计 Token：
- *   主色 #7c3aed，渐变 #7c3aed -> #a78bfa，背景 #ffffff，边框 #f3f4f6
+ *   主色 #6d2fe0，渐变 #6d2fe0 -> #ab8aff，背景 #ffffff，边框 #f3f4f6
  */
 
 interface ToolData {
@@ -120,8 +120,8 @@ const toolHref = computed(() => `/tools/${props.tool.slug}`)
 
 <style scoped>
 .mobile-tool-card {
-  --m-color-primary: #7c3aed;
-  --m-color-primary-light: #a78bfa;
+  --m-color-primary: #6d2fe0;
+  --m-color-primary-light: #ab8aff;
   --m-color-surface: #ffffff;
   --m-color-border-light: #f3f4f6;
   --m-color-text-primary: #111827;
@@ -157,7 +157,7 @@ const toolHref = computed(() => `/tools/${props.tool.slug}`)
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  background: linear-gradient(135deg, #6d2fe0, #ab8aff);
   display: flex;
   align-items: center;
   justify-content: center;

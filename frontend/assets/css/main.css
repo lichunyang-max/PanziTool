@@ -1,19 +1,25 @@
 /* ==========================================================================
-   PanziPool Tool Hub — Brand CSS (Modern Minimal / Indigo)
-   Free-explore mode: single primary hue (indigo), no secondary/accent brand colors
+   PanziPool Tool Hub — Brand CSS (Modern Minimal / Violet)
+   Free-explore mode: single primary hue (electric violet), aligned with
+   brand mark gradient #AB8AFF -> #6D2FE0 -> #26128B
    ========================================================================== */
 
 @import 'tailwindcss';
 
-/* === Brand Primary: Indigo === */
+/* === Brand Primary: Electric Violet === */
 :root {
-  --pz-color-primary: #4f46e5;
-  --pz-color-primary-hover: #4338ca;
-  --pz-color-primary-active: #3730a3;
-  --pz-color-primary-light: #eef2ff;
-  --pz-color-primary-lighter: #e0e7ff;
-  --pz-color-primary-lightest: #f5f3ff;
-  --pz-color-primary-border: #c7d2fe;
+  --pz-color-primary: #6d2fe0;
+  --pz-color-primary-hover: #5b21c9;
+  --pz-color-primary-active: #4c1aa8;
+  --pz-color-primary-deep: #26128b;
+  --pz-color-primary-light: #f3eefd;
+  --pz-color-primary-lighter: #e7ddfc;
+  --pz-color-primary-lightest: #f7f4fe;
+  --pz-color-primary-border: #c9b4f7;
+
+  /* 品牌渐变（与 logo 同色停，可用于标题渐变、焦点态装饰） */
+  --pz-gradient-brand: linear-gradient(180deg, #ab8aff 0%, #6d2fe0 45%, #26128b 100%);
+  --pz-gradient-brand-soft: linear-gradient(135deg, #6d2fe0 0%, #ab8aff 100%);
 
   /* === Neutral Palette === */
   --pz-color-bg: #ffffff;
@@ -75,7 +81,7 @@
   --pz-background: #ffffff;
   --pz-foreground: #1e293b;
   --pz-card: #ffffff;
-  --pz-primary: #4f46e5;
+  --pz-primary: #6d2fe0;
   --pz-primary-foreground: #ffffff;
   --pz-muted: #f1f5f9;
   --pz-muted-foreground: #94a3b8;
@@ -83,7 +89,7 @@
   --pz-destructive-foreground: #ffffff;
   --pz-border: #e2e8f0;
   --pz-input: #e2e8f0;
-  --pz-ring: #4f46e5;
+  --pz-ring: #6d2fe0;
   --pz-radius-small: 4px;
   --pz-radius-medium: 8px;
   --pz-radius-large: 12px;
@@ -128,10 +134,10 @@
   --pz-color-border-light: #1e293b;
   --pz-color-border-strong: #475569;
 
-  --pz-color-primary-light: #1e1b4b;
-  --pz-color-primary-lighter: #312e81;
-  --pz-color-primary-lightest: #1e1b4b;
-  --pz-color-primary-border: #4338ca;
+  --pz-color-primary-light: #2e1065;
+  --pz-color-primary-lighter: #4c1d95;
+  --pz-color-primary-lightest: #2e1065;
+  --pz-color-primary-border: #5b21c9;
 
   --pz-background: #0f172a;
   --pz-foreground: #f1f5f9;

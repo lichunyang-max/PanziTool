@@ -40,8 +40,8 @@ const emit = defineEmits<{
   (e: 'copy', slug: string): void
 }>()
 
-// 预填充示例：#4f46e5 → rgb(79, 70, 229)
-const SAMPLE_RGB: RgbColor = { r: 79, g: 70, b: 229 }
+// 预填充示例：#6d2fe0 → rgb(109, 47, 224)（品牌主色）
+const SAMPLE_RGB: RgbColor = { r: 109, g: 47, b: 224 }
 const SAMPLE_HSL = rgbToHsl(SAMPLE_RGB)
 
 const rgb = ref<RgbColor>({ ...SAMPLE_RGB })
@@ -177,7 +177,7 @@ async function handleCopyFormat(fmt: ColorFormat) {
         v-model="hexInput"
         type="text"
         class="m-tool__input"
-        placeholder="#4f46e5"
+        placeholder="#6d2fe0"
         @input="onHexInput"
       />
     </div>
@@ -297,7 +297,7 @@ async function handleCopyFormat(fmt: ColorFormat) {
 
 <style scoped>
 .m-tool {
-  --m-color-primary: #7c3aed;
+  --m-color-primary: #6d2fe0;
   --m-color-primary-light: #ede9fe;
   --m-color-primary-lighter: #ddd6fe;
   --m-color-surface: #ffffff;

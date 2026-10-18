@@ -4,13 +4,13 @@
  *
  * 设计规范：
  * - 三个导航项：首页、工具、关于
- * - 当前页高亮（紫色主色调 #7c3aed）
+ * - 当前页高亮（紫色主色调 #6d2fe0）
  * - fixed 固定定位，高度 56px
  * - 包含 svg 图标 + 文字标签
  * - 使用 useRoute 判断激活状态
  *
  * 设计 Token：
- *   主色 #7c3aed，背景 #ffffff，边框 #e5e7eb
+ *   主色 #6d2fe0，背景 #ffffff，边框 #e5e7eb
  */
 
 const route = useRoute()
@@ -115,7 +115,7 @@ function isActive(key: TabKey): boolean {
 
 <style scoped>
 .mobile-nav {
-  --m-color-primary: #7c3aed;
+  --m-color-primary: #6d2fe0;
   --m-color-surface: #ffffff;
   --m-color-border: #e5e7eb;
   --m-color-text-secondary: #6b7280;

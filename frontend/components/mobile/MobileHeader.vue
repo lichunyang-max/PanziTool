@@ -8,7 +8,7 @@
  * - 工具页可显示返回按钮（通过 prop 控制）
  *
  * 设计 Token：
- *   主色 #7c3aed，背景 #ffffff，边框 #e5e7eb
+ *   主色 #6d2fe0，背景 #ffffff，边框 #e5e7eb
  */
 
 interface Props {
@@ -62,20 +62,7 @@ async function handleBack() {
     <!-- Logo + 站点名称 -->
     <NuxtLink to="/" class="mobile-header__brand" aria-label="盘子工具站首页">
       <span class="mobile-header__logo" aria-hidden="true">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#fff"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M12 2L2 7l10 5 10-5-10-5z" />
-          <path d="M2 17l10 5 10-5" />
-          <path d="M2 12l10 5 10-5" />
-        </svg>
+        <PanziLogo :size="28" />
       </span>
       <span class="mobile-header__title">盘子工具站</span>
     </NuxtLink>
@@ -85,7 +72,7 @@ async function handleBack() {
 <style scoped>
 .mobile-header {
   /* 设计 Token（scoped 内独立样式，不污染全局 Tailwind） */
-  --m-color-primary: #7c3aed;
+  --m-color-primary: #6d2fe0;
   --m-color-bg: #ffffff;
   --m-color-border: #e5e7eb;
   --m-color-text: #111827;
@@ -139,8 +126,6 @@ async function handleBack() {
 .mobile-header__logo {
   width: 28px;
   height: 28px;
-  border-radius: 50%;
-  background: var(--m-color-primary);
   display: flex;
   align-items: center;
   justify-content: center;

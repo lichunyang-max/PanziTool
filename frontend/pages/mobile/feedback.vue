@@ -505,7 +505,7 @@ function onMessageInput() {
 
 <style scoped>
 .m-feedback {
-  --m-color-primary: #7c3aed;
+  --m-color-primary: #6d2fe0;
   --m-color-primary-light: #ede9fe;
   --m-color-primary-lighter: #ddd6fe;
   --m-color-primary-lightest: #f5f3ff;

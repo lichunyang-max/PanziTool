@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { getStaticToolList } from '~/utils/toolMeta'
+
 /**
  * pages/category/finance.vue - 财务工具分类页
  */
@@ -90,7 +92,8 @@ const { data: toolsData, refresh } = await useAsyncData<ToolItem[]>(
       if (response.code === 0) return response.data?.items || []
       return []
     } catch {
-      return []
+      // 预渲染降级：API 不可用时使用静态工具列表，保证爬虫能看到全部工具入口
+      return getStaticToolList('finance')
     }
   },
   {

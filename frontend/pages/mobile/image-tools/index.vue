@@ -231,8 +231,8 @@ function switchCategory(cat: 'developer' | 'image' | 'text' | 'finance') {
 
 <style scoped>
 .mobile-page {
-  --m-color-primary: #7c3aed;
-  --m-color-primary-light: #a78bfa;
+  --m-color-primary: #6d2fe0;
+  --m-color-primary-light: #ab8aff;
   --m-color-primary-lighter: #ede9fe;
   --m-color-surface: #ffffff;
   --m-color-border-light: #f3f4f6;

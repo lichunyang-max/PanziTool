@@ -49,7 +49,7 @@
   --m-color-text-secondary: #6b7280;
   --m-color-text-tertiary: #9ca3af;
   --m-color-border: #e5e7eb;
-  --m-color-primary: #7c3aed;
+  --m-color-primary: #6d2fe0;
 
   margin-top: 24px;
   padding: 16px;

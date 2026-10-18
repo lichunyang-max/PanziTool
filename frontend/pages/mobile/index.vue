@@ -140,18 +140,7 @@ const popularTools = computed(() => {
     <section class="mobile-hero">
       <div class="mobile-hero__brand">
         <div class="mobile-hero__logo" aria-hidden="true">
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#fff"
-            stroke-width="2.5"
-          >
-            <path d="M12 2L2 7l10 5 10-5-10-5z" />
-            <path d="M2 17l10 5 10-5" />
-            <path d="M2 12l10 5 10-5" />
-          </svg>
+          <PanziLogo :size="30" />
         </div>
         <span class="mobile-hero__site-name">盘子工具站</span>
       </div>
@@ -367,8 +356,8 @@ const popularTools = computed(() => {
 
 <style scoped>
 .mobile-page {
-  --m-color-primary: #7c3aed;
-  --m-color-primary-light: #a78bfa;
+  --m-color-primary: #6d2fe0;
+  --m-color-primary-light: #ab8aff;
   --m-color-primary-lighter: #ede9fe;
   --m-color-surface: #ffffff;
   --m-color-border-light: #f3f4f6;
@@ -400,8 +389,6 @@ const popularTools = computed(() => {
 .mobile-hero__logo {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
-  background: var(--m-color-primary);
   display: flex;
   align-items: center;
   justify-content: center;

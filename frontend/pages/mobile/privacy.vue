@@ -268,7 +268,7 @@ const sections = [
 
 <style scoped>
 .m-privacy {
-  --m-color-primary: #7c3aed;
+  --m-color-primary: #6d2fe0;
   --m-color-primary-light: #ede9fe;
   --m-color-primary-lighter: #ddd6fe;
   --m-color-surface: #ffffff;
