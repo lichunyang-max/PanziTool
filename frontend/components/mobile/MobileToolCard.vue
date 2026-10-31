@@ -197,7 +197,7 @@ const toolHref = computed(() => `/tools/${props.tool.slug}`)
 
 .mobile-tool-card--grid .mobile-tool-card__like {
   font-size: 11px;
-  color: #ef4444;
+  color: var(--pz-color-like);
 }
 
 /* --- 列表模式 --- */
@@ -250,6 +250,6 @@ const toolHref = computed(() => `/tools/${props.tool.slug}`)
 
 .mobile-tool-card--list .mobile-tool-card__like {
   font-size: 11px;
-  color: #ef4444;
+  color: var(--pz-color-like);
 }
 </style>

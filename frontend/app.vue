@@ -10,6 +10,12 @@
 if (import.meta.client) {
   const { detectDevice } = useDevice()
   detectDevice()
+
+  // 页面浏览（PV）上报：首屏一次，此后每次路由切换上报（同一路径本会话内去重）
+  const { reportPageView } = useAnalytics()
+  const route = useRoute()
+  onMounted(() => reportPageView(route.fullPath))
+  watch(() => route.fullPath, (path) => reportPageView(path))
 }
 </script>
 

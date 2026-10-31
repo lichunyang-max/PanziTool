@@ -36,4 +36,7 @@ onMounted(() => {
 
   <!-- 固定页脚（全宽） -->
   <AppFooter />
+
+  <!-- 返回顶部悬浮按钮（出现滚动条并下滚后显示于右下角） -->
+  <UiBackToTop />
 </template>

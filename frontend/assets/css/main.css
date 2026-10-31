@@ -17,6 +17,10 @@
   --pz-color-primary-lightest: #f7f4fe;
   --pz-color-primary-border: #c9b4f7;
 
+  /* 点赞爱心：品牌玫红（紫红家族，与 violet 品牌色同族；白底对比 4.6:1） */
+  --pz-color-like: #db2777;
+  --pz-color-like-strong: #be185d;
+
   /* 品牌渐变（与 logo 同色停，可用于标题渐变、焦点态装饰） */
   --pz-gradient-brand: linear-gradient(180deg, #ab8aff 0%, #6d2fe0 45%, #26128b 100%);
   --pz-gradient-brand-soft: linear-gradient(135deg, #6d2fe0 0%, #ab8aff 100%);
@@ -146,6 +150,10 @@
   --pz-muted-foreground: #64748b;
   --pz-border: #334155;
   --pz-input: #334155;
+
+  /* 点赞爱心（暗色提亮保对比） */
+  --pz-color-like: #f472b6;
+  --pz-color-like-strong: #f9a8d4;
 }
 
 /* === Tailwind v4 Semantic Token Mapping === */
@@ -708,6 +716,18 @@ body {
   color: #ffffff;
   background-color: #f97316;
   border-radius: 6px;
+}
+
+/* 工具卡片点赞爱心：品牌玫红，与灰色使用数形成对比 */
+.pz-like-heart {
+  color: var(--pz-color-like);
+}
+
+/* 点赞数字：更深一档玫红 + 600 字重，12px 小字依然清晰（对比 6.5:1） */
+.pz-like-heart > span {
+  color: var(--pz-color-like-strong);
+  font-weight: var(--pz-weight-semibold, 600);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================

@@ -18,6 +18,12 @@ public interface SiteVisitorDailyRepository extends JpaRepository<SiteVisitorDai
 
     Optional<SiteVisitorDaily> findByStatDate(LocalDate statDate);
 
+    /**
+     * 累计站点 PV（全部历史日统计之和）。
+     */
+    @Query("SELECT COALESCE(SUM(s.pv), 0) FROM SiteVisitorDaily s")
+    long sumPv();
+
     @Modifying
     @Query("UPDATE SiteVisitorDaily s SET s.pv = s.pv + 1 WHERE s.statDate = :statDate")
     int incrementPv(@Param("statDate") LocalDate statDate);

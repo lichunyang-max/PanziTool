@@ -324,7 +324,7 @@ function formatCount(count: number): string {
             </svg>
             {{ formatCount(tool.use_count) }} 次使用
           </span>
-          <span class="whitespace-nowrap inline-flex items-center gap-1">
+          <span class="whitespace-nowrap inline-flex items-center gap-1" :class="{ 'pz-like-heart': tool.like_count > 0 }">
             <svg
               width="12"
               height="12"

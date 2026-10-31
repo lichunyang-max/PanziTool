@@ -39,6 +39,8 @@
         渝公网安备50019002505549号
       </a>
     </div>
+    <!-- 站点访问统计（今日 / 累计人次） -->
+    <SiteVisitStats />
   </footer>
 </template>
 
