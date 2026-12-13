@@ -20,6 +20,7 @@ const toolIconMap: Record<string, string> = {
   'image-compress': 'image',
   'image-crop': 'crop',
   'image-convert': 'convert',
+  'image-watermark-remover': 'crop',
   'qr-code': 'qr',
   'id-photo': 'id',
   // 第二批开发者工具

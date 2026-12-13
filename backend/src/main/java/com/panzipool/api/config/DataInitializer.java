@@ -130,6 +130,9 @@ public class DataInitializer {
                 tool("id-photo", "AI证件照", "image",
                         "id-photo,ai,证件照,换底色,一寸,二寸",
                         "AI智能抠图换底色生成标准证件照，本地处理不上传", true, 0L, 0L, now),
+                tool("image-watermark-remover", "图片去水印", "image",
+                        "去水印,水印去除,图片修复,去logo,在线去水印",
+                        "画笔涂抹、矩形框选与智能识别去除图片水印，本地修复不上传，免登录下载", true, 0L, 0L, now),
                 // ===== 第二批：开发者工具扩展（14 个，纯前端本地运算） =====
                 tool("hex-encode", "Hex十六进制编解码", "developer",
                         "hex,十六进制,编码,解码,字节,二进制报文",

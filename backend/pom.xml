@@ -85,6 +85,13 @@
             <version>${springdoc.version}</version>
         </dependency>
 
+        <!-- OpenCV (JavaCV)：图片去水印 / 图像修复（cv2.inpaint 的 Java 等价实现） -->
+        <dependency>
+            <groupId>org.bytedeco</groupId>
+            <artifactId>opencv-platform</artifactId>
+            <version>4.10.0-1.5.11</version>
+        </dependency>
+
         <!-- Logback JSON 编码器：生产环境结构化日志（配合 docker logs / ELK 采集） -->
         <dependency>
             <groupId>net.logstash.logback</groupId>
