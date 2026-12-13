@@ -156,6 +156,7 @@ export default defineNuxtConfig({
         '/tools/image-crop',
         '/tools/image-convert',
         '/tools/image-watermark-remover',
+        '/tools/image-watermark',
         '/tools/id-photo',
         // 文本工具
         '/tools/case-converter',

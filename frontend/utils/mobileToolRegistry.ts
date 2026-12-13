@@ -78,6 +78,12 @@ export const mobileToolRegistry: Record<string, () => Promise<Component>> = {
       (m) => m.default || m,
     ),
 
+  // 图片加水印（移动端复用 PC 端组件，已内置窄屏布局）
+  'image-watermark': () =>
+    import('~/components/tool/ImageWatermarkTool.vue').then(
+      (m) => m.default || m,
+    ),
+
   // ===== 第二批：开发者工具扩展（移动端） =====
   'hex-encode': () =>
     import('~/components/mobile/tools/MobileHexEncode.vue').then(

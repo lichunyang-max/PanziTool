@@ -75,6 +75,12 @@ export const toolRegistry: Record<string, () => Promise<Component>> = {
       (m) => m.default || m,
     ),
 
+  // 图片加水印工具
+  'image-watermark': () =>
+    import('~/components/tool/ImageWatermarkTool.vue').then(
+      (m) => m.default || m,
+    ),
+
   // 二维码生成工具
   'qr-code': () =>
     import('~/components/tool/QrCodeTool.vue').then((m) => m.default || m),
